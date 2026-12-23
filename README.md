@@ -51,6 +51,14 @@ Every generated maze is now rated with two scores from 0 to 100, shown in the ne
 
 <img src="Doc/img/Doc-9-Rating-Panel.png" height="400">
 
+## Find the Best Maze
+
+In the **Rating** panel, set **First Seed** and **Last Seed** to an inclusive range, then click **Find Best Maze**. The search evaluates each seed using the current maze settings. Results are optimal only within the tested range.
+
+Set **Difficulty Weight** to -1 to prioritize fun, 0 to give both scores equal weight, or 1 to prioritize difficulty. Values in between interpolate linearly. Ties are resolved in favor of the smaller seed.
+
+**Preview Every** controls how many seeds are evaluated between updates showing the best maze found so far. The panel displays progress; click **Stop and Use Best** or press Esc to stop and show the best completed result. Seeds without a reachable solution are skipped. If no maze can be rated, the current maze remains unchanged. Changing maze parameters during a search stops it.
+
 ## Difficulty
 
 | Sub-score | Weight | What it measures |

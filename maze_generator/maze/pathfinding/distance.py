@@ -47,6 +47,8 @@ class Distances:
         current = goal
 
         breadcrumbs = Distances(self.root)
+        if goal is None or self[goal] is None:
+            return breadcrumbs
         breadcrumbs.path = [current]
         breadcrumbs[current] = self[current]
 

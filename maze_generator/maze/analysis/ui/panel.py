@@ -28,6 +28,24 @@ class RatingPanel(bpy.types.Panel):
     def draw(self, context):
         layout = self.layout
         mg_props = context.scene.mg_props
+        display = mg_props.display
+        box = layout.box()
+        box.label(text="Find Best Maze")
+        settings = box.column()
+        settings.enabled = not display.search_running
+        row = settings.row(align=True)
+        row.prop(display, "search_seed_start")
+        row.prop(display, "search_seed_end")
+        settings.prop(display, "search_weight", slider=True)
+        settings.prop(display, "search_preview_interval")
+        if display.search_running:
+            box.label(text=display.search_status)
+            box.operator("maze.cancel_seed_search", icon="CANCEL")
+        else:
+            box.operator("maze.search_seeds", icon="VIEWZOOM")
+            if display.search_status:
+                box.label(text=display.search_status)
+
         rating = get_rating(context.scene.name_full)
         if rating is None:
             layout.label(text="Generate a maze to see its rating", icon="INFO")
@@ -41,7 +59,6 @@ class RatingPanel(bpy.types.Panel):
         if rating.has_directional_bias:
             layout.label(text="Strong directional bias: easier than it looks", icon="ERROR")
 
-        display = mg_props.display
         layout.prop(
             display,
             "show_rating_details",

@@ -54,3 +54,24 @@ class DisplayPropertyGroup(bpy.types.PropertyGroup):
         description="Show the sub-scores behind the difficulty and fun ratings",
         default=False,
     )
+
+    search_seed_start: IntProperty(name="First Seed", default=0)
+    search_seed_end: IntProperty(name="Last Seed", default=99)
+    search_weight: FloatProperty(
+        name="Difficulty Weight",
+        description="-1 favors fun, 0 balances both scores, and 1 favors difficulty",
+        default=0,
+        min=-1,
+        max=1,
+        subtype="FACTOR",
+    )
+    search_preview_interval: IntProperty(
+        name="Preview Every",
+        description="Show the best maze found after this many seeds",
+        default=10,
+        min=1,
+    )
+    search_running: BoolProperty(default=False, options={"SKIP_SAVE"})
+    search_cancel: BoolProperty(default=False, options={"SKIP_SAVE"})
+    search_progress: FloatProperty(default=0, min=0, max=1, options={"SKIP_SAVE"})
+    search_status: StringProperty(default="", options={"SKIP_SAVE"})
